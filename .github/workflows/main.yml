@@ -1,0 +1,22 @@
+name: "multi-event pipeline/workflows"
+on:
+  push:
+    branches:
+      - "*"
+  schedule:
+    - cron: "30 9 * * 3"
+
+jobs:
+  on-push:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Running on code push"
+        run: echo "workflow executed on code push"
+
+  at-schedule:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Running on wed 3 PM"
+        run: echo "code executed at 3 PM wed"
